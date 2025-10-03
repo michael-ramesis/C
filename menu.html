@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Brew Haven Coffee Shop Menu - Premium coffee drinks, artisanal teas, and fresh pastries"
+    />
+    <title>Brew Haven Coffee Shop | Menu</title>
+    <style>
+      /* ===== CSS RESET ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* ===== CSS VARIABLES ===== */
+      :root {
+        --primary-brown: #654321;
+        --secondary-brown: #3d2914;
+        --warm-brown: #6d5a47;
+        --cream: #faf8f5;
+        --beige: #ede8df;
+        --accent-beige: #d4a574;
+        --forest-green: #6b8e23;
+        --dark-green: #5a7a1f;
+        --white: #ffffff;
+      }
+
+      /* ===== BASE STYLES ===== */
+      body {
+        font-family: "Georgia", serif;
+        line-height: 1.7;
+        color: var(--secondary-brown);
+        background-color: var(--cream);
+        background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><circle cx="20" cy="20" r="3" fill="%23d4a574" opacity="0.15"/><circle cx="60" cy="20" r="2" fill="%23654321" opacity="0.12"/><circle cx="40" cy="40" r="4" fill="%23d4a574" opacity="0.18"/><circle cx="20" cy="60" r="2" fill="%23654321" opacity="0.12"/><circle cx="60" cy="60" r="3" fill="%23d4a574" opacity="0.15"/></svg>');
+        background-attachment: fixed;
+      }
+
+      /* ===== HEADER ===== */
+      .header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-brown) 0%,
+          var(--warm-brown) 100%
+        );
+        color: var(--cream);
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .header h1 {
+        font-size: clamp(2.2rem, 6vw, 4rem);
+        font-weight: 300;
+        letter-spacing: 5px;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+        margin-bottom: 0.5rem;
+      }
+
+      .header p {
+        font-size: clamp(1rem, 2.5vw, 1.3rem);
+        font-weight: 300;
+        letter-spacing: 2px;
+        opacity: 0.95;
+      }
+
+      /* ===== NAVIGATION ===== */
+      .navigation {
+        background: linear-gradient(
+          to bottom,
+          var(--beige),
+          rgba(237, 232, 223, 0.95)
+        );
+        border-bottom: 4px solid var(--forest-green);
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        padding: 0 1rem;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 0;
+      }
+
+      .nav-link {
+        color: var(--primary-brown);
+        text-decoration: none;
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        padding: 1.3rem 2.5rem;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        display: inline-block;
+      }
+
+      .nav-link:hover {
+        background: var(--forest-green);
+        color: var(--cream);
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-link.active {
+        background: var(--primary-brown);
+        color: var(--cream);
+        border-bottom: 4px solid var(--accent-beige);
+      }
+
+      /* ===== MAIN CONTAINER ===== */
+      .main-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+      }
+
+      /* ===== PAGE TITLE ===== */
+      .page-title {
+        text-align: center;
+        font-size: clamp(2.2rem, 5vw, 3.2rem);
+        color: var(--primary-brown);
+        margin: 2rem 0 3.5rem 0;
+        letter-spacing: 3px;
+        font-weight: 300;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        position: relative;
+        padding-bottom: 1rem;
+      }
+
+      .page-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--forest-green),
+          transparent
+        );
+      }
+
+      /* ===== INTRO SECTION ===== */
+      .menu-intro {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 2.5rem;
+        margin: 2.5rem 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 2px solid var(--beige);
+        text-align: center;
+      }
+
+      .menu-intro p {
+        color: var(--warm-brown);
+        line-height: 1.8;
+        font-size: 1.1rem;
+      }
+
+      /* ===== IMAGE CONTAINER ===== */
+      .image-container {
+        text-align: center;
+        margin: 2.5rem 0;
+      }
+
+      .content-image {
+        background: linear-gradient(135deg, var(--accent-beige), var(--beige));
+        border-radius: 20px;
+        padding: 3.5rem 2.5rem;
+        color: var(--primary-brown);
+        font-size: 1.15rem;
+        font-weight: 600;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 3px solid var(--forest-green);
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+      }
+
+      .content-image:hover {
+        transform: scale(1.03);
+      }
+
+      .centered-image {
+        max-width: 400px;
+        margin: 2.5rem auto;
+      }
+
+      /* ===== MENU SECTION ===== */
+      .menu-section {
+        background: var(--white);
+        margin: 2.5rem 0;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 2px solid var(--beige);
+        transition: all 0.3s ease;
+      }
+
+      .menu-section:hover {
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .menu-category {
+        background: linear-gradient(
+          135deg,
+          var(--primary-brown) 0%,
+          var(--warm-brown) 100%
+        );
+        color: var(--cream);
+        padding: 1.8rem 2.5rem;
+        font-size: 1.8rem;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .menu-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .menu-table tr {
+        border-bottom: 2px solid var(--beige);
+        transition: all 0.3s ease;
+      }
+
+      .menu-table tr:hover {
+        background: linear-gradient(to right, var(--cream), var(--beige));
+        transform: scale(1.01);
+      }
+
+      .menu-table tr:last-child {
+        border-bottom: none;
+      }
+
+      .menu-table td {
+        padding: 1.5rem 2.5rem;
+        font-size: 1.05rem;
+      }
+
+      .menu-item {
+        color: var(--secondary-brown);
+        font-weight: 600;
+        letter-spacing: 0.8px;
+      }
+
+      .menu-price {
+        color: var(--forest-green);
+        font-weight: bold;
+        text-align: right;
+        font-size: 1.2rem;
+      }
+
+      /* ===== NOTES SECTION ===== */
+      .notes-section {
+        background: linear-gradient(
+          135deg,
+          var(--forest-green),
+          var(--dark-green)
+        );
+        color: var(--cream);
+        padding: 2.5rem;
+        border-radius: 20px;
+        margin: 3.5rem 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .notes-section h3 {
+        font-size: 1.7rem;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        font-weight: 400;
+        letter-spacing: 1.5px;
+      }
+
+      .notes-section ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .notes-section li {
+        margin: 1rem 0;
+        padding-left: 2.5rem;
+        position: relative;
+        line-height: 1.8;
+        font-size: 1.05rem;
+      }
+
+      .notes-section li::before {
+        content: "☕";
+        position: absolute;
+        left: 0;
+        color: var(--accent-beige);
+        font-size: 1.4rem;
+      }
+
+      /* ===== FOOTER ===== */
+      .footer {
+        background: linear-gradient(
+          135deg,
+          var(--secondary-brown) 0%,
+          var(--primary-brown) 100%
+        );
+        color: var(--cream);
+        text-align: center;
+        padding: 3.5rem 1.5rem 2.5rem;
+        margin-top: 5rem;
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .footer-logo {
+        font-size: 2.5rem;
+        font-weight: 300;
+        letter-spacing: 4px;
+        margin-bottom: 1.5rem;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+      }
+
+      .footer-nav {
+        margin: 2.5rem 0;
+      }
+
+      .footer-nav a {
+        color: var(--cream);
+        text-decoration: none;
+        font-size: 1.05rem;
+        margin: 0.5rem 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        transition: all 0.3s ease;
+        display: inline-block;
+      }
+
+      .footer-nav a:hover {
+        color: var(--accent-beige);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(212, 165, 116, 0.3);
+        font-size: 0.95rem;
+        color: var(--accent-beige);
+        opacity: 0.9;
+        line-height: 1.8;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        .nav-links {
+          flex-direction: column;
+          gap: 0;
+        }
+
+        .nav-link {
+          padding: 1rem 1.5rem;
+          font-size: 1rem;
+          width: 100%;
+          text-align: center;
+        }
+
+        .main-container {
+          padding: 2rem 1rem;
+        }
+
+        .menu-table td {
+          padding: 1.2rem 1.5rem;
+          font-size: 0.95rem;
+        }
+
+        .menu-category {
+          font-size: 1.5rem;
+          padding: 1.5rem 1.5rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .main-container {
+          padding: 1.5rem 0.8rem;
+        }
+
+        .menu-intro {
+          padding: 2rem 1.5rem;
+        }
+
+        .menu-table td {
+          padding: 1rem 1rem;
+          font-size: 0.9rem;
+        }
+
+        .notes-section {
+          padding: 2rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <h1>BREW HAVEN</h1>
+      <p>Delicious Menu & Fresh Selections</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+      <div class="nav-container">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="menu.html" class="nav-link active">Menu</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- Page Title -->
+      <h1 class="page-title">Our Menu</h1>
+
+      <!-- Introduction -->
+      <div class="menu-intro">
+        <p>
+          Welcome to our carefully crafted menu featuring premium coffee drinks,
+          artisanal teas, and freshly baked pastries. We use only the finest
+          ingredients and ethically sourced beans to create the perfect
+          experience for every visit.
+        </p>
+      </div>
+
+      <!-- Menu Image -->
+      <div class="image-container">
+        <div
+          class="content-image"
+          role="img"
+          aria-label="Beautiful display of fresh coffee cups with artistic latte art designs and assorted artisan pastries"
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+          "
+        >
+          <!-- Heading -->
+          <h3 style="margin-bottom: 1rem">
+            ☕ Fresh Coffee & Artisan Pastries ☕
+          </h3>
+
+          <!-- Image below heading -->
+          <img
+            src="images/coffeewithbaked.jpg"
+            alt="Beautiful display of coffee cups with latte art and freshly baked goods"
+            style="
+              display: block;
+              width: 100%;
+              max-width: 350px;
+              height: auto;
+              margin: 0 auto;
+              border-radius: 12px;
+              box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            "
+          />
+        </div>
+      </div>
+
+      <!-- Coffee Drinks Section -->
+      <div class="menu-section">
+        <h2 class="menu-category">Coffee Drinks</h2>
+        <table class="menu-table">
+          <tbody>
+            <tr>
+              <td class="menu-item">Espresso</td>
+              <td class="menu-price">$3.00</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Americano</td>
+              <td class="menu-price">$3.50</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Cappuccino</td>
+              <td class="menu-price">$4.00</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Latte</td>
+              <td class="menu-price">$4.50</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Mocha</td>
+              <td class="menu-price">$5.00</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Cold Brew</td>
+              <td class="menu-price">$4.50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Teas & Other Drinks Section -->
+      <div class="menu-section">
+        <h2 class="menu-category">Teas & Other Drinks</h2>
+        <table class="menu-table">
+          <tbody>
+            <tr>
+              <td class="menu-item">Chai Latte</td>
+              <td class="menu-price">$4.50</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Herbal Tea</td>
+              <td class="menu-price">$3.00</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Matcha Latte</td>
+              <td class="menu-price">$5.00</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Hot Chocolate</td>
+              <td class="menu-price">$3.50</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Iced Lemon Tea</td>
+              <td class="menu-price">$4.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pastries & Snacks Section -->
+      <div class="menu-section">
+        <h2 class="menu-category">Pastries & Snacks</h2>
+        <table class="menu-table">
+          <tbody>
+            <tr>
+              <td class="menu-item">Croissant</td>
+              <td class="menu-price">$3.00</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Muffin</td>
+              <td class="menu-price">$3.50</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Bagel with Cream Cheese</td>
+              <td class="menu-price">$4.00</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Brownie</td>
+              <td class="menu-price">$3.50</td>
+            </tr>
+            <tr>
+              <td class="menu-item">Scone</td>
+              <td class="menu-price">$3.25</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Notes Section -->
+      <div class="notes-section">
+        <h3>Important Menu Notes</h3>
+        <ul>
+          <li>
+            <strong>Dietary Options:</strong> Dairy-free and gluten-free options
+            available for most items
+          </li>
+          <li>
+            <strong>Specialty Drinks:</strong> Custom specialty drinks may have
+            additional charges
+          </li>
+          <li>
+            <strong>Catering Services:</strong> Group catering available for
+            parties of 10 or more
+          </li>
+          <li>
+            <strong>Large Orders:</strong> Orders over $50 require a 50% deposit
+            in advance
+          </li>
+          <li>
+            <strong>Seasonal Specials:</strong> Ask about our rotating seasonal
+            drink and pastry offerings
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-logo">BREW HAVEN</div>
+
+      <nav class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="events.html">Events</a>
+      </nav>
+
+      <div class="copyright">
+        <p>&copy; 2024 Brew Haven Coffee Shop. All rights reserved.</p>
+        <p>Managed by Sarah Johnson</p>
+        <p>200 Main Street, Roastersville, WV | 1-888-BREW-NOW</p>
+      </div>
+    </footer>
+  </body>
+</html>
